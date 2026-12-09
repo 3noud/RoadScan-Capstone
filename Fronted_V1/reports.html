@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadScan Reports</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            background-color: #1a1a1a;
+            padding: 0.875rem 1.5rem;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            opacity: 0.7;
+            font-size: 0.9375rem;
+        }
+
+        .nav-links a.active {
+            opacity: 1;
+        }
+
+        .nav-right img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .main-content {
+            padding: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            font-size: 0.9375rem;
+            margin-bottom: 1rem;
+        }
+
+        .filters-section {
+            margin-bottom: 2rem;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            cursor: pointer;
+        }
+
+        .filter-item span {
+            color: #4a5568;
+        }
+
+        .clear-all {
+            color: #4a5568;
+            background: none;
+            border: none;
+            font-size: 0.875rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+        }
+
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .report-card {
+            background: white;
+            border: 2px solid #dc3545;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .report-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .report-info {
+            padding: 1rem;
+        }
+
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .report-id {
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+
+        .report-date {
+            font-size: 0.8125rem;
+            color: #718096;
+        }
+
+        .report-location {
+            font-size: 0.875rem;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+
+        .report-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .report-status {
+            padding: 0.375rem 0.75rem;
+            background: #1a1a1a;
+            color: white;
+            border-radius: 4px;
+            font-size: 0.8125rem;
+        }
+
+        .details-btn {
+            padding: 0.375rem 0.75rem;
+            background: none;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            font-size: 0.8125rem;
+            cursor: pointer;
+        }
+
+        .hazard-marker {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: #dc3545;
+            border: 2px solid white;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .report-image-container {
+            position: relative;
+        }
+
+        /* Filter labels for Posted at and Status */
+        .filter-label {
+            font-size: 0.875rem;
+            color: #1a1a1a;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">RoadScan</div>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="reports.html" class="active">Reports</a>
+                <a href="settings.html">Settings</a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <h1>Profile</h1>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="filters-section">
+            <input type="text" class="search-bar" placeholder="Search...">
+            
+            <div class="filter-row">
+                <div class="filter-item">
+                    <span>Posted at</span>
+                </div>
+                <div class="filter-item">
+                    <span>Priority Level</span>
+                </div>
+                <div class="filter-item">
+                    <span>Status</span>
+                </div>
+                <button class="clear-all">Clear All</button>
+            </div>
+        </div>
+
+        <div class="reports-grid">
+            <div class="report-card">
+                <div class="report-image-container">
+                    <img src="roadhazard.jfif" alt="Road Issue" class="report-img">
+                    <div class="hazard-marker"></div>
+                </div>
+                <div class="report-info">
+                    <div class="report-header">
+                        <span class="report-id">Report ID #123</span>
+                        <span class="report-date">Dec 25, 2024</span>
+                    </div>
+                    <div class="report-location">
+                        Coordinates: 34.0522, -118.2437
+                    </div>
+                    <div class="report-actions">
+                        <span class="report-status">Critical</span>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="report-card">
+                <div class="report-image-container">
+                    <img src="roadhazard.jfif" alt="Road Issue" class="report-img">
+                    <div class="hazard-marker"></div>
+                </div>
+                <div class="report-info">
+                    <div class="report-header">
+                        <span class="report-id">Report ID #124</span>
+                        <span class="report-date">Dec 25, 2024</span>
+                    </div>
+                    <div class="report-location">
+                        Coordinates: 34.0528, -118.2439
+                    </div>
+                    <div class="report-actions">
+                        <span class="report-status">Moderate</span>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="report-card">
+                <div class="report-image-container">
+                    <img src="roadhazard.jfif" alt="Road Issue" class="report-img">
+                    <div class="hazard-marker"></div>
+                </div>
+                <div class="report-info">
+                    <div class="report-header">
+                        <span class="report-id">Report ID #125</span>
+                        <span class="report-date">Dec 24, 2024</span>
+                    </div>
+                    <div class="report-location">
+                        Coordinates: 34.0530, -118.2442
+                    </div>
+                    <div class="report-actions">
+                        <span class="report-status">Critical</span>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="report-card">
+                <div class="report-image-container">
+                    <img src="roadhazard.jfif" alt="Road Issue" class="report-img">
+                    <div class="hazard-marker"></div>
+                </div>
+                <div class="report-info">
+                    <div class="report-header">
+                        <span class="report-id">Report ID #126</span>
+                        <span class="report-date">Dec 24, 2024</span>
+                    </div>
+                    <div class="report-location">
+                        Coordinates: 34.0525, -118.2445
+                    </div>
+                    <div class="report-actions">
+                        <span class="report-status">Minor</span>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="report-card">
+                <div class="report-image-container">
+                    <img src="roadhazard.jfif" alt="Road Issue" class="report-img">
+                    <div class="hazard-marker"></div>
+                </div>
+                <div class="report-info">
+                    <div class="report-header">
+                        <span class="report-id">Report ID #127</span>
+                        <span class="report-date">Dec 24, 2024</span>
+                    </div>
+                    <div class="report-location">
+                        Coordinates: 34.0527, -118.2449
+                    </div>
+                    <div class="report-actions">
+                        <span class="report-status">Moderate</span>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="report-card">
+                <div class="report-image-container">
+                    <img src="roadhazard.jfif" alt="Road Issue" class="report-img">
+                    <div class="hazard-marker"></div>
+                </div>
+                <div class="report-info">
+                    <div class="report-header">
+                        <span class="report-id">Report ID #128</span>
+                        <span class="report-date">Dec 23, 2024</span>
+                    </div>
+                    <div class="report-location">
+                        Coordinates: 34.0529, -118.2452
+                    </div>
+                    <div class="report-actions">
+                        <span class="report-status">Critical</span>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="report-card">
+                <div class="report-image-container">
+                    <img src="roadhazard.jfif" alt="Road Issue" class="report-img">
+                    <div class="hazard-marker"></div>
+                </div>
+                <div class="report-info">
+                    <div class="report-header">
+                        <span class="report-id">Report ID #129</span>
+                        <span class="report-date">Dec 23, 2024</span>
+                    </div>
+                    <div class="report-location">
+                        Coordinates: 34.0531, -118.2455
+                    </div>
+                    <div class="report-actions">
+                        <span class="report-status">Pending</span>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="report-card">
+                <div class="report-image-container">
+                    <img src="roadhazard.jfif" alt="Road Issue" class="report-img">
+                    <div class="hazard-marker"></div>
+                </div>
+                <div class="report-info">
+                    <div class="report-header">
+                        <span class="report-id">Report ID #130</span>
+                        <span class="report-date">Dec 23, 2024</span>
+                    </div>
+                    <div class="report-location">
+                        Coordinates: 34.0533, -118.2458
+                    </div>
+                    <div class="report-actions">
+                        <span class="report-status">Minor</span>
+                        <button class="details-btn">Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
